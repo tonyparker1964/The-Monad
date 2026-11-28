@@ -4,6 +4,8 @@ An interactive visualization of the Monad: a zero point, a circle drawn around i
 
 By Ether.
 
+**▶ Open the app: https://tonyparker1964.github.io/The-Monad/** · [About](ABOUT.md)
+
 ## Run it
 
 Open `index.html` in a modern browser (Chrome, Safari, Edge, Firefox). It is a single self-contained file and needs WebGL 2. No build step.
