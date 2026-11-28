@@ -31,12 +31,12 @@ body.desk{--top:30px}
 #stage.rec #gl{object-fit:contain}
 #stage.rec #glow,#stage.rec #dot{display:none}
 #glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
- background:radial-gradient(circle at 50% var(--cy,50%),rgba(var(--dotC,255,240,210),.95) 0,rgba(var(--dotC,255,215,150),.6) 5px,rgba(var(--dotC,255,190,110),.2) 26px,rgba(var(--dotC,255,180,90),0) 70px),
- radial-gradient(circle at 50% var(--cy,50%),rgba(70,90,160,.10) 0,rgba(0,0,0,0) 60%)}
-#dot{position:absolute;left:50%;top:var(--cy,50%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;pointer-events:none;background:var(--dotHex,#fff0d2);box-shadow:0 0 6px 2px var(--dotHex,#fff0d2),0 0 18px 4px var(--dotHex,#fff0d2)}
+ background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),rgba(var(--dotC,255,240,210),.95) 0,rgba(var(--dotC,255,215,150),.6) 5px,rgba(var(--dotC,255,190,110),.2) 26px,rgba(var(--dotC,255,180,90),0) 70px),
+ radial-gradient(circle at var(--cx,50%) var(--cy,50%),rgba(70,90,160,.10) 0,rgba(0,0,0,0) 60%)}
+#dot{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;pointer-events:none;background:var(--dotHex,#fff0d2);box-shadow:0 0 6px 2px var(--dotHex,#fff0d2),0 0 18px 4px var(--dotHex,#fff0d2)}
 .hud{position:fixed;pointer-events:none;padding:calc(max(16px,env(safe-area-inset-top)) + var(--top)) 20px 0}
 #left{left:0;top:0}
-#right{right:0;top:0;text-align:right}
+#right{right:var(--panelW,0px);top:0;text-align:right}
 .brand{font:700 13px Inter;color:var(--gold);opacity:.7;letter-spacing:.02em}
 #dimBig{font:800 clamp(52px,9vw,96px)/1 "Inter Tight",Inter,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
 #sub{color:var(--dim);font-size:15px;margin-top:6px;max-width:34ch}
@@ -49,9 +49,9 @@ body.desk{--top:30px}
 #ringBar{width:clamp(130px,22vw,260px);height:9px;border-radius:5px;background:rgba(255,255,255,.07)}
 @media (max-width:600px){#ringTxt b{font-size:20px}#ringTxt{font-size:13px}}
 .small{color:var(--dim);font-size:13px}
-#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dock,150px) + 10px);font-size:13px;color:var(--dim);pointer-events:none;transition:opacity .6s;white-space:nowrap}
-#info{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dock,150px) + 36px);width:min(420px,calc(100% - 24px));background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
-#chime{position:fixed;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + var(--top) + 150px);transform:translateX(-50%);text-align:center;pointer-events:none;display:grid;gap:2px;animation:chimeIn 3.2s ease-out forwards}
+#hint{position:fixed;left:var(--cx,50%);transform:translateX(-50%);bottom:calc(var(--dock,150px) + 10px);font-size:13px;color:var(--dim);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#info{position:fixed;left:var(--cx,50%);transform:translateX(-50%);bottom:calc(var(--dock,150px) + 36px);width:min(420px,calc(100% - 24px - var(--panelW,0px)));background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+#chime{position:fixed;left:var(--cx,50%);top:calc(max(16px,env(safe-area-inset-top)) + var(--top) + 150px);transform:translateX(-50%);text-align:center;pointer-events:none;display:grid;gap:2px;animation:chimeIn 3.2s ease-out forwards}
 #chime b{font:800 clamp(26px,4.4vw,46px)/1 "Inter Tight",Inter;color:var(--gold);text-shadow:0 0 24px rgba(255,217,160,.6)}
 #chime span{font:500 15px Inter;color:var(--ink)}
 @keyframes chimeIn{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}70%{opacity:1}100%{opacity:0}}
@@ -112,6 +112,15 @@ label.sl{display:flex;align-items:center;gap:8px;flex:1 1 200px;font-size:13px;c
 .chip button{border:0;border-radius:0}
 .chip button+button{border-left:1px solid var(--line);color:var(--dim)}
 .note{font-size:13px;color:var(--dim)}
+@media (min-width:760px){
+ #dock{left:auto;right:12px;top:12px;bottom:12px;transform:none;width:min(380px,40vw);max-height:none;align-content:start;padding:14px}
+ #dock .dimrow{flex-wrap:nowrap}
+ #dock .row{gap:8px}
+ #dock .sep{display:none}
+ #tabs{flex-wrap:wrap;overflow-x:visible}
+ #waveList{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+ label.sl{flex:1 1 100%}
+}
 @media (max-width:600px){
  #sub{font-size:13px;max-width:24ch}
  .hud{padding-left:14px;padding-right:14px}
@@ -170,7 +179,7 @@ label.sl{display:flex;align-items:center;gap:8px;flex:1 1 200px;font-size:13px;c
   <button id="spin" class="on">Auto-rotate</button>
   <button id="unfold">Unfold flat</button>
   <button id="soundBtn">♪ Sound</button>
-  <button id="zoneBtn" hidden title="Builds automatically to ring 1212 and chimes each Source Code ring">✦ Source Zone</button>
+  <button id="zoneBtn" title="Turns Sound on and builds to ring 1212 in silence; each Source Code ring chimes">✦ Source Zone</button>
   <button id="brushBtn" aria-pressed="false">Brush</button>
   <button id="recBtn">● Record</button>
   <span id="recInfo" hidden></span>
@@ -255,7 +264,7 @@ label.sl{display:flex;align-items:center;gap:8px;flex:1 1 200px;font-size:13px;c
    <label class="sl">Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.5"></label>
    <button id="breathSound" class="on">Sound breathes with pulse</button>
   </div>
-  <div class="note" id="soundNote">Each dimension's ring plays its own tone, so the figure becomes a chord as dimensions are added. Above 48 dimensions, 48 tones spread across all the dimensions play together. Sound is recorded into videos when it's on.<br><b>✦ Source Zone</b> (appears when Sound is on) builds automatically from 0 to ring 1212. It stays silent while it builds. As each Source Code ring is made (222, 333, 369, 396, 444, 555, 633, 639, 666, 936, 939, 963, 999, 1010, 1111, 1212) that frequency rings out like a bell and the ring flashes.</div>
+  <div class="note" id="soundNote">Each dimension's ring plays its own tone, so the figure becomes a chord as dimensions are added. Above 48 dimensions, 48 tones spread across all the dimensions play together. Sound is recorded into videos when it's on.<br><b>✦ Source Zone</b> turns Sound on and builds automatically from 0 to ring 1212. It stays silent while it builds. As each Source Code ring is made (222, 333, 369, 396, 444, 555, 633, 639, 666, 936, 939, 963, 999, 1010, 1111, 1212) that frequency rings out like a bell and the ring flashes.</div>
  </div>
 
  <div class="panel" id="p-motion" hidden>
@@ -340,7 +349,7 @@ uniform vec3 uC0, uPulse;
 uniform float uInk, uFade;
 uniform vec2 uFlash;
 uniform vec2 uRad;
-uniform float uOff;
+uniform float uOff, uOffX;
 uniform int uKind;
 out vec4 vC;
 void main(){
@@ -361,7 +370,7 @@ void main(){
   s=mix(s,1.,uUnfold); depth=mix(depth,.85,uUnfold);
   float rr=length(q);
   if(a.w>.5) q=vec2(0.);
-  gl_Position=vec4(q*uRad+vec2(0.,uOff),0.,1.);
+  gl_Position=vec4(q*uRad+vec2(uOffX,uOff),0.,1.);
   vec4 ct=texelFetch(uCols,ivec2(k,1),0);
   vec3 col=ct.rgb;
   float ink = ct.a>1.5 ? 1. : 0.;
@@ -408,7 +417,7 @@ if (gl) {
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
-  for (const n of ['uCols','uReveal','uCircles','uScale','uD','uPt','uAlpha','uC0','uRad','uKind','uOff','uNP','uUnfold','uSpin','uSel','uBreath','uPulse','uInk','uFade','uFlash']) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['uCols','uReveal','uCircles','uScale','uD','uPt','uAlpha','uC0','uRad','uKind','uOff','uNP','uUnfold','uSpin','uSel','uBreath','uPulse','uInk','uFade','uFlash','uOffX']) U[n] = gl.getUniformLocation(prog, n);
   for (let kind = 0; kind < 3; kind++) { vaos.push(gl.createVertexArray()); bufs.push(gl.createBuffer()); }
   buildBuffers();
   tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -579,7 +588,11 @@ function updateVoices() {
   const zoneQuiet = !!(build && build.zone);
   const now = audio.ctx.currentTime, want = snd.on && !zoneQuiet ? soundDims() : [];
   const set = new Set(want), n = Math.max(1, want.length);
-  for (const [d, v] of audio.voices) if (!set.has(d)) { v.g.gain.setTargetAtTime(0, now, 0.15); v.o.stop(now + 1); audio.voices.delete(d); }
+  for (const [d, v] of audio.voices) if (!set.has(d)) {
+    if (zoneQuiet) { v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(0, now); v.o.stop(now + 0.01); }
+    else { v.g.gain.setTargetAtTime(0, now, 0.15); v.o.stop(now + 1); }
+    audio.voices.delete(d);
+  }
   const selD = selK >= 0 ? dimOfCircle(selK) : 0;
   for (const d of want) {
     let v = audio.voices.get(d);
@@ -604,7 +617,6 @@ function tickSound(wv) {
 }
 function setSound(on) {
   snd.on = on;
-  $('zoneBtn').hidden = !on; sizeDock();
   if (!on && build && build.zone) stopBuild();
   if (on) { const a = ensureAudio(); if (!a) { snd.on = false; $('soundNote').textContent = 'This browser has no Web Audio.'; } else a.ctx.resume(); }
   $('soundBtn').classList.toggle('on', snd.on);
@@ -856,7 +868,7 @@ function screenOf(k, i) {
   const pr = 6 / (6 - pz);
   const rk = (0.1 + 0.9 * (k + 1) / circlesOf(dim)) * g.breath;
   const qx = px*pr + (Math.cos(th + g.spin)*rk - px*pr) * g.unfold, qy = py*pr + (Math.sin(th + g.spin)*rk - py*pr) * g.unfold;
-  const cx = qx * 2 * g.radPx / g.W, cy = qy * 2 * g.radPx / g.H + g.off;
+  const cx = qx * 2 * g.radPx / g.W + g.offX, cy = qy * 2 * g.radPx / g.H + g.off;
   return [(cx + 1) / 2 * g.cw, (1 - cy) / 2 * g.ch];
 }
 function hitTest(x, y) {
@@ -1141,7 +1153,12 @@ $('minus').onclick = () => setDim(dim - 1);
 $('plus').onclick = () => setDim(dim + 1);
 document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => setDim(+b.dataset.d));
 $('build').onclick = () => build ? stopBuild() : startBuild();
-$('zoneBtn').onclick = () => { if (build) { const wasZone = build.zone; stopBuild(); if (wasZone) return; } if (snd.on) startBuild(true); };
+$('zoneBtn').onclick = () => {
+  if (build) { const wasZone = build.zone; stopBuild(); if (wasZone) return; }
+  startBuild(true);            // zone first, so no chord ever starts
+  if (!snd.on) setSound(true);
+  updateVoices();              // cut any chord that was playing, right now
+};
 $('spin').onclick = e => { spin = !spin; e.currentTarget.classList.toggle('on', spin); };
 $('unfold').onclick = () => setUnfold(!unfoldOn);
 $('reset').onclick = () => { V = [1,0,0,0,1,0,0,0,1]; vel = [0,0]; zoom = 1; spinA = 0; resetR(); };
@@ -1265,7 +1282,14 @@ const up = e => {
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', e => { down = null; up(e); });
 stage.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.3, Math.min(4, zoom * Math.exp(-e.deltaY * 0.0015))); }, {passive: false});
 
-function sizeDock() { const d = $('dock'); document.documentElement.style.setProperty('--dock', (d.offsetHeight ? d.offsetHeight + 12 : 0) + 'px'); }
+const sideMQ = window.matchMedia('(min-width:760px)');
+const isSide = () => sideMQ.matches && !!$('dock').offsetHeight;
+function sizeDock() {
+  const d = $('dock'), root = document.documentElement.style;
+  if (isSide()) { root.setProperty('--dock', '0px'); root.setProperty('--panelW', (d.offsetWidth + 24) + 'px'); }
+  else { root.setProperty('--dock', (d.offsetHeight ? d.offsetHeight + 12 : 0) + 'px'); root.setProperty('--panelW', '0px'); }
+}
+sideMQ.addEventListener('change', sizeDock);
 function resize() {
   const out = rec || snap;
   if (out) { canvas.width = out.w; canvas.height = out.h; sizeDock(); return; }
@@ -1276,7 +1300,7 @@ function resize() {
 const ro = new ResizeObserver(resize); ro.observe(canvas);
 
 // ================= render =================
-let lastCy = -1, waveNow = 1;
+let lastCx = -1, lastCy = -1, waveNow = 1;
 function renderGL() {
   if (!gl) return;
   const out = rec || snap;
@@ -1289,19 +1313,22 @@ function renderGL() {
   fillColors(nC);
   gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, NMAX, 2, gl.RGBA, gl.FLOAT, colBuf);
   const grow = 1 + 0.16 * Math.min(1, Math.log2(Math.max(dim, 3) / 3) / Math.log2(120));
-  const dockCss = out ? 0 : ($('dock').offsetHeight ? $('dock').offsetHeight + 12 : 0);
+  const side = !out && isSide();
+  const panelCss = side ? $('dock').offsetWidth + 24 : 0;
+  const dockCss = out || side ? 0 : ($('dock').offsetHeight ? $('dock').offsetHeight + 12 : 0);
   const topCss = out ? (out.labels ? ch * (ch > cw ? 0.16 : 0.09) : ch * 0.04) : Math.min(120, ch * 0.12) + (document.body.classList.contains('desk') ? 30 : 0);
   const availCss = Math.max(160, ch - dockCss - topCss - (out ? ch * 0.04 : 0));
   const cyCss = topCss + availCss / 2;
-  const radPx = Math.min(cw * 0.9, availCss) * 0.5 * 0.92 * zoom * grow * dpr;
-  const off = 1 - 2 * cyCss / ch;
+  const availW = cw - panelCss, cxCss = availW / 2;
+  const radPx = Math.min(availW * 0.9, availCss) * 0.5 * 0.92 * zoom * grow * dpr;
+  const off = 1 - 2 * cyCss / ch, offX = 2 * cxCss / cw - 1;
   const ph = tNow * pulse.rate, on = pulse.mode !== 'off' ? pulse.amt : 0;
   const breath = (pulse.mode === 'breath' || pulse.mode === 'both') ? 1 + 0.12 * on * Math.sin(ph * Math.PI * 2) : 1;
   const waves = (pulse.mode === 'waves' || pulse.mode === 'both') ? on : 0;
   waveNow = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2);
-  Object.assign(lastGeom, {radPx, W, H, off, scale: scaleS, breath, unfold: unfoldF, spin: spinA, cw, ch, dpr, cy: cyCss * dpr, k: dpr});
-  if (!out && Math.abs(cyCss - lastCy) > 0.5) { lastCy = cyCss; $('glow').style.setProperty('--cy', cyCss + 'px'); $('dot').style.setProperty('--cy', cyCss + 'px'); }
-  gl.uniform1f(U.uOff, off);
+  Object.assign(lastGeom, {radPx, W, H, off, offX, scale: scaleS, breath, unfold: unfoldF, spin: spinA, cw, ch, dpr, cy: cyCss * dpr, k: dpr});
+  if (!out && (Math.abs(cyCss - lastCy) > 0.5 || Math.abs(cxCss - lastCx) > 0.5)) { lastCy = cyCss; lastCx = cxCss; const r = document.documentElement.style; r.setProperty('--cy', cyCss + 'px'); r.setProperty('--cx', cxCss + 'px'); $('glow').style.setProperty('--cy', cyCss + 'px'); $('dot').style.setProperty('--cy', cyCss + 'px'); }
+  gl.uniform1f(U.uOff, off); gl.uniform1f(U.uOffX, offX);
   gl.uniform2f(U.uRad, 2 * radPx / W, 2 * radPx / H);
   gl.uniform1f(U.uReveal, reveal); gl.uniform1f(U.uCircles, nC); gl.uniform1f(U.uScale, scaleS);
   gl.uniform1f(U.uD, 6.0); gl.uniform3f(U.uC0, c0[0], c0[1], c0[2]);
